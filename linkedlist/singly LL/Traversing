@@ -22,3 +22,19 @@ class Solution {
         return l;
     }
 }
+length of list
+
+class Solution {
+    public int getLength(ListNode head) {
+        // Your code goes here
+        int len=0;
+        if(head==null)return len;
+        ListNode current=head;
+        while(current.next!=null){
+            len++;
+            current=current.next;
+            
+        }
+       return len;
+    }
+}
