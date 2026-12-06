@@ -79,3 +79,35 @@ class Solution {
     }
 }
 
+deleting element in list with value x
+class Solution {
+    public ListNode deleteNodeByValue(ListNode head, int x) {
+        // If the list is empty
+        if (head == null) {
+            return null;
+        }
+
+        // If the value to delete is in the head node
+        if (head.data == x) {
+            return head.next; // Simply move head to the next node
+        }
+
+        ListNode current = head;
+
+        // Traverse until the NEXT node contains the value x
+        while (current.next != null && current.next.data != x) {
+            current = current.next;
+        }
+
+        // If current.next is null, the value x was not found in the list
+        if (current.next == null) {
+            return head;
+        }
+
+        // Unlink the node containing x
+        current.next = current.next.next;
+
+        return head;
+    }
+}
+
