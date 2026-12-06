@@ -30,3 +30,25 @@ class Solution {
         return head;
     }
 }
+tail deletion
+
+
+class Solution {
+    public ListNode deleteTail(ListNode head) {
+        //your code goes here
+        if(head==null)return null;
+        if(head.next==null){
+            head=null;
+            return null;
+        }
+        ListNode current=head;
+        while(current.next.next!=null){
+            current=current.next;
+        }
+        current.next=null;
+        return head;
+    }
+}
+
+deletion at kth pos
+
