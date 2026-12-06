@@ -55,3 +55,20 @@ class Solution {
         return head;
     }
 }
+insertion at tail
+
+
+class Solution {
+    public ListNode insertAtTail(ListNode head, int X) {
+        //YOUR CODE GOES HERE
+        if(head==null)
+        return new ListNode(X);
+        ListNode current=head;
+        while(current.next!=null){
+            current=current.next;
+        }
+        ListNode n=new ListNode(X);
+        current.next=n;
+        return head;
+    }
+}
