@@ -95,3 +95,30 @@ class Solution {
         current.next=n;
         return head;
     }
+
+insertion before value X
+
+class Solution {
+    public ListNode insertBeforeX(ListNode head, int X, int val) {
+        //YOUR CODE GOES HERE
+       if(head==null)
+       return null;
+       if(head.data==X){
+        ListNode n=new ListNode(val);
+        n.next=head;
+        return n;
+       }
+       ListNode current = head;
+       //null check must come before 2nd conditon
+       while( current.next!=null && current.next.data !=X ){
+        current=current.next;
+       }
+       if(current.next==null)return head;
+       ListNode n=new ListNode(val);
+       n.next=current.next;
+       current.next=n;
+       
+       return head;
+
+    }
+}
