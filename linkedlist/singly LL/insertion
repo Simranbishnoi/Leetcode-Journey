@@ -72,3 +72,26 @@ class Solution {
         return head;
     }
 }
+insertion at kth 
+class Solution {
+    public ListNode insertAtKthPosition(ListNode head, int X, int K) {
+        //YOUR CODE GOES HERE
+        if(head==null || K<=0)
+        return new ListNode(X);
+        if (K == 1) {
+            ListNode n = new ListNode(X);
+            n.next = head;
+            return n;
+        }
+        ListNode current=head;
+        int count=1;
+        while(current!=null && count<K-1){
+            current=current.next;
+            count++;
+        }
+        if(current==null)return head;
+        ListNode n=new ListNode(X);
+        n.next=current.next;
+        current.next=n;
+        return head;
+    }
