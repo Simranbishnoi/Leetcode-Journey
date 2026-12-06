@@ -52,3 +52,30 @@ class Solution {
 
 deletion at kth pos
 
+
+class Solution {
+    public ListNode deleteKthNode(ListNode head, int k) {
+        // Your code goes here
+        if(head==null || k<=0)return head;
+        if(k==1){
+            head=head.next;
+            return head;
+        }
+        int count=1;
+        ListNode current=head;
+        while(current.next!=null && count<k-1){
+            current=current.next;
+            count++;
+        }
+        //k is out of bound
+        if(current.next==null && current==null){
+            return head ;
+        }
+        //only skipping kth and continuing from next to that
+            current.next=current.next.next;
+            return head;
+        
+
+    }
+}
+
