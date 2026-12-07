@@ -5,3 +5,26 @@ if (head == null) {
 ListNode newNode = new ListNode(data, null, head);
 head.prev = newNode;
 return newNode;
+
+inserting before tail
+// 1. Edge case: only 1 node in the list (head is the tail)
+if (head.next == null) {
+    ListNode newNode = new ListNode(X, null, head);
+    head.prev = newNode;
+    return newNode;
+}
+
+// 2. Traverse to the tail
+ListNode tail = head;
+while (tail.next != null) {
+    tail = tail.next;
+}
+
+// 3. Insert newNode between tail.prev and tail
+ListNode prevNode = tail.prev;
+ListNode newNode = new ListNode(X, prevNode, tail);
+
+prevNode.next = newNode;
+tail.prev = newNode;
+
+return head;
