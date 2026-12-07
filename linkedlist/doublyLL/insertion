@@ -1,0 +1,7 @@
+inserting before head
+if (head == null) {
+    return new ListNode(data);
+}
+ListNode newNode = new ListNode(data, null, head);
+head.prev = newNode;
+return newNode;
