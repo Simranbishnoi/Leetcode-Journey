@@ -1,0 +1,40 @@
+/*
+// Definition for a Node.
+class ListNode {
+    public int data;
+    public ListNode prev;
+    public ListNode next;
+    public ListNode();
+    public ListNode(int data);
+    public ListNode(int data, ListNode prev, ListNode next);
+};
+*/
+
+class Solution {
+    public ListNode deleteKthElement(ListNode head, int k) {
+        // Your code goes here
+        if(head==null)return null;
+        int count=1;
+        ListNode current=head;
+        while(current!=null && count <K-1){
+            current=current.next;
+            count++;
+        }
+        if(current==null)return head;
+        ListNode prevNode=current.prev;
+        ListNode nextNode=current.next;
+        if(prevNode==null){
+            head=nextNode;
+            if(head!=null){
+                head.prev=null;
+            }
+        }
+        else{
+            prevNode.next=nextNode;
+            if(nextNode!=null){
+                nextNode.prev=prevNode;
+            }
+        }
+return head;
+    }
+}
