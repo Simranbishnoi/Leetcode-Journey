@@ -38,3 +38,29 @@ class Solution {
 return head;
     }
 }
+
+
+deleting a node
+class Solution {
+    public void deleteGivenNode(ListNode node) {
+        if (node == null) return;
+
+        ListNode prevNode = node.prev;
+        ListNode nextNode = node.next;
+
+        // Connect the previous node to the next node
+        // (Safe without null check since problem guarantees node is not head)
+        if (prevNode != null) {
+            prevNode.next = nextNode;
+        }
+
+        // Connect the next node back to the previous node ONLY if node isn't the tail
+        if (nextNode != null) {
+            nextNode.prev = prevNode;
+        }
+
+        // Clean up the deleted node's pointers
+        node.prev = null;
+        node.next = null;
+    }
+}
