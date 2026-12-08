@@ -1,0 +1,49 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode oddEvenList(ListNode head) {
+        ListNode os=null;
+        ListNode oe=null;
+        ListNode es=null;
+        ListNode ee=null;
+        int pos=1;
+        ListNode current=head;
+        while(current!=null){
+            if(pos%2==0){
+                if(es!=null){
+                    ee.next=current;
+                    ee=current;
+                }
+                else{
+                es=current;
+                ee=es;
+                }
+            }
+            else{
+                if(os!=null){
+                    oe.next=current;
+                    oe=current;
+                }
+                else{
+                os=current;
+                oe=os;
+                }
+            }
+            pos++;
+            current=current.next;
+        }
+        if(oe!=null)
+        oe.next=es;
+        if(ee!=null)
+        ee.next=null;
+        return os;
+    }
+}
