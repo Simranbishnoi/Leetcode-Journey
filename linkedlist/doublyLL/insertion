@@ -28,3 +28,34 @@ prevNode.next = newNode;
 tail.prev = newNode;
 
 return head;
+
+
+inserting node before kth node
+class Solution {
+    public ListNode insertBeforeKthPosition(ListNode head, int X, int K) {
+        // Case 1: Insert before the head node
+        if (K == 1) {
+            ListNode newHead = new ListNode(X, null, head);
+            if (head != null) {
+                head.prev = newHead;
+            }
+            return newHead;
+        }
+
+        // Case 2: Traverse to the K-th node
+        ListNode temp = head;
+        int count = 1;
+        while (temp != null && count < K) {
+            temp = temp.next;
+            count++;
+        }
+
+        // Rewire pointers between prevNode and temp
+        ListNode prevNode = temp.prev;
+        ListNode newNode = new ListNode(X, prevNode, temp);
+        prevNode.next = newNode;
+        temp.prev = newNode;
+
+        return head;
+    }
+}
