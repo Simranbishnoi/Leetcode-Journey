@@ -1,0 +1,39 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+//this is brute force appraoch using start and end pointer using ArrayList
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+        List<Integer> list = new ArrayList<>();
+        ListNode curr = head;
+        while (curr != null) {
+            list.add(curr.val);
+            curr = curr.next;
+        }
+
+        // 2. Use start and end pointers to check for palindrome
+        int start = 0;
+        int end = list.size() - 1;
+
+        while (start < end) {
+            // Note: Use .equals() instead of != when comparing Integer objects
+            if (!list.get(start).equals(list.get(end))) {
+                return false;
+            }
+            start++;
+            end--;
+        }
+
+        return true;
+        
+    }
+}
+
+// optimal approach reducing space complexity from O(n) to O(1) 
