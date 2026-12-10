@@ -37,3 +37,53 @@ class Solution {
 }
 
 // optimal approach reducing space complexity from O(n) to O(1) 
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode findmid(ListNode head){
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast!=null && fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        return slow;
+    }
+    public boolean isPalindrome(ListNode head) {
+        if(head==null ||head.next==null)return true;
+
+        ListNode middle=findmid(head);
+        ListNode prev=null;
+        ListNode curr=middle;
+        while(curr!=null){
+            ListNode nextNode = curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=nextNode;
+        }
+        middle.next=null;
+        curr=head;
+        ListNode prev1=prev;
+        while(prev1!=null){
+            if(curr.val==prev1.val){
+                curr=curr.next;
+                prev1=prev1.next;
+            }
+            else{
+                return false;
+            }
+        }
+        return true;
+
+        
+    }
+}
+//i learnt the middle concept that i should do middle.next=null after reversal otherwise reverse second half some elements will be missed
