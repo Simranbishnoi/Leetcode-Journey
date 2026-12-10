@@ -48,3 +48,48 @@ public class Solution {
     return tempA;
     }
 }
+
+//another approach is length difference 
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        if (headA == null || headB == null) {
+            return null;
+        }
+
+        int lenA = getLength(headA);
+        int lenB = getLength(headB);
+
+        ListNode currA = headA;
+        ListNode currB = headB;
+
+        // Advance the pointer on the longer list so both have equal nodes left
+        if (lenA > lenB) {
+            int diff = lenA - lenB;
+            while (diff-- > 0) {
+                currA = currA.next;
+            }
+        } else if (lenB > lenA) {
+            int diff = lenB - lenA;
+            while (diff-- > 0) {
+                currB = currB.next;
+            }
+        }
+
+        // Move both pointers together until they meet or hit null
+        while (currA != currB) {
+            currA = currA.next;
+            currB = currB.next;
+        }
+
+        return currA;
+    }
+
+    private int getLength(ListNode head) {
+        int length = 0;
+        while (head != null) {
+            length++;
+            head = head.next;
+        }
+        return length;
+    }
+}
