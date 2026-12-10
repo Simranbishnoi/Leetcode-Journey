@@ -1,0 +1,34 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int x) {
+ *         val = x;
+ *         next = null;
+ *     }
+ * }
+ */
+//space is O(n) but i thought the approach so i am very happy 
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+     Set<ListNode> visited = new HashSet<>();
+        
+        ListNode currA = headA;
+        while (currA != null) {
+            visited.add(currA);
+            currA = currA.next;
+        }
+        
+        ListNode currB = headB;
+        while (currB != null) {
+            if (visited.contains(currB)) {
+                return currB;
+            }
+            currB = currB.next;
+        }
+        
+        return null;   
+    }
+}
+//lets think of optmising space to O(1)
