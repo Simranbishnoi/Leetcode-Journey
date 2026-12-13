@@ -1,0 +1,45 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+//i thought the intuition and i learnt how to handle edge cases
+class Solution {
+    public ListNode rotateRight(ListNode head, int k) {
+        if(head==null || head.next==null || k==0)
+        return head;
+        ListNode temp=head;
+        int length=0;
+        while(temp!=null){
+            length++;
+            temp=temp.next;
+        }
+        k=k%length;
+       if(length==k)return head;
+       if(k==0)return head;
+        
+        int step=length-k;
+        ListNode curr=head;
+        int count=1;
+        while(curr!=null && count<step){
+            count++;
+            curr=curr.next;
+        }
+        ListNode prev=curr;
+        ListNode kthNode=curr.next;
+        while(curr.next!=null){
+            curr=curr.next;
+        }
+        curr.next=head;
+        prev.next=null;
+        head=kthNode;
+        
+        return head;
+    }
+    
+}
