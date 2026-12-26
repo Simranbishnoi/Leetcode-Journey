@@ -1,0 +1,20 @@
+class Solution {
+    public int findContentChildren(int[] g, int[] s) {
+        Arrays.sort(g);
+        Arrays.sort(s);
+        int gl=0;
+        int gr=g.length-1;
+        int sl=0;
+        int sr=s.length-1;
+        while(gl!=gr+1 && sl!=sr+1){  //i learnt why not to use || here 
+            if(g[gl]<=s[sl]){
+                gl++;
+                sl++;
+            }
+            else{
+                sl++;
+            }
+        }
+        return gl;
+    }
+}
